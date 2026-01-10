@@ -1,0 +1,133 @@
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+*/node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ============================================
+# Build & Distribution
+# ============================================
+dist/
+build/
+*/dist/
+*/build/
+.next/
+out/
+
+# ============================================
+# Environment & Configuration
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.production.local
+*/. env
+*/. env.local
+
+# ============================================
+# Cache & Temporary Files
+# ============================================
+.vite/
+.cache/
+.turbo/
+.eslintcache
+.stylelintcache
+.parcel-cache
+.next
+out
+
+# ============================================
+# IDE & Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# Logs
+# ============================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ============================================
+# Testing
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest-cache/
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# ============================================
+# Docker
+# ============================================
+.dockerignore
+docker-compose.override.yml
+
+# ============================================
+# AWS & LocalStack
+# ============================================
+.localstack/
+.aws/
+*.pem
+*.key
+
+# ============================================
+# Documentation (Keep only README.md)
+# ============================================
+ADMIN_DONATIONS_INTEGRATION.md
+BACKEND_ANALYSIS.md
+COMPLETE_DONATION_SYSTEM.md
+CORS_FIX.md
+DONATION_INTEGRATION_SUMMARY.md
+DONATION_SYSTEM_README.md
+FILE_UPLOAD_DOWNLOAD_GUIDE.md
+FIX_MAIN_ADMIN.md
+FRONTEND_ADMIN_INTEGRATION_GUIDE.md
+FRONTEND_ANALYSIS.md
+FRONTEND_ARCHITECTURE_ANALYSIS.md
+FRONTEND_IMPLEMENTATION_GUIDE.md
+PHONE_FIELD_ADDED.md
+PROJECT_ANALYSIS.md
+QUICK_START_DONATION.md
+TECHNOLOGY_STACK_ANALYSIS.md
+UPLOAD_DIRECTORY_FIX.md
+USER_PROFILE_PASSWORD_GUIDE.md
+CLOUD_API_DOCUMENTATION.md
+CLOUD_COMPUTING_JUSTIFICATION.md
+DEPLOYMENT_SUMMARY.md
+QUICK_START.md
+recovered_About.jsx
+
+# ============================================
+# Misc
+# ============================================
+*.bak
+*.tmp
+*.temp
+.env.example.local
+server.log

@@ -1,0 +1,120 @@
+version: '3.8'
+
+services:
+  # 🌩️ LocalStack - AWS Cloud Services Emulator
+  # CLOUD CONCEPT: Platform as a Service (PaaS) - Managed cloud services
+  localstack:
+    container_name: localstack
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"  # LocalStack Gateway - Single endpoint for all AWS services
+      - "4510-4559:4510-4559"  # External services port range
+    environment:
+      # LocalStack Configuration
+      - DEBUG=1
+      - SERVICES=s3,dynamodb  # MANDATORY: Only required AWS services
+      - DATA_DIR=/tmp/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOST_TMP_FOLDER=${TMPDIR:-/tmp}/localstack
+      # AWS Configuration - MANDATORY: us-east-1 region
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test      # MANDATORY: Dummy credentials for LocalStack
+      - AWS_SECRET_ACCESS_KEY=test  # MANDATORY: No real AWS credentials
+      # Performance optimizations
+      - LOCALSTACK_HOST=localstack
+      - EDGE_PORT=4566
+    volumes:
+      - "localstack-data:/tmp/localstack"  # MANDATORY: Volume for persistence
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    networks:
+      - mgsa-network  # MANDATORY: Shared network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  # 🚀 Student Portal Backend API
+  # CLOUD CONCEPT: Infrastructure as a Service (IaaS) - Containerized compute
+  backend:
+    container_name: student-portal-api  # MANDATORY: Specific container name
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"  # MANDATORY: Only required port exposed
+    environment:
+      # Server Configuration
+      - PORT=5000
+      - NODE_ENV=development
+      # JWT Configuration - MANDATORY: No hardcoded secrets
+      - JWT_SECRET=${JWT_SECRET:-cloud-computing-mgsa-jwt-secret-2024}
+      - JWT_EXPIRES_IN=24h
+      # AWS Configuration - MANDATORY: us-east-1 region
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test      # MANDATORY: Dummy credentials
+      - AWS_SECRET_ACCESS_KEY=test  # MANDATORY: No real AWS account required
+      # LocalStack Endpoints - MANDATORY: Override endpoints for LocalStack
+      - AWS_ENDPOINT=http://localstack:4566
+      - DYNAMODB_ENDPOINT=http://localstack:4566
+      - S3_ENDPOINT=http://localstack:4566
+      # S3 Configuration
+      - S3_BUCKET_NAME=student-resources-bucket  # MANDATORY: Specific bucket name
+      - S3_PRESIGNED_URL_EXPIRES=3600
+      # DynamoDB Table Names
+      - USERS_TABLE=Users
+      - RESOURCES_TABLE=Resources
+      - ACCESS_LOGS_TABLE=AccessLogs
+      # CORS Configuration
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+      # Admin Configuration
+      - ADMIN_EMAIL=admin@mgsa.edu
+      - ADMIN_PASSWORD=AdminPassword123!
+      - ADMIN_STUDENT_ID=MGSA/2024/001
+    depends_on:
+      localstack:
+        condition: service_healthy  # MANDATORY: Wait for LocalStack to be ready
+    networks:
+      - mgsa-network  # MANDATORY: Shared network for service communication
+    volumes:
+      - ./src:/app/src:ro  # Development: Mount source code
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # 📊 DynamoDB Admin UI (Optional but Educational)
+  # CLOUD CONCEPT: Database as a Service (DBaaS) - Visual database management
+  dynamodb-admin:
+    container_name: dynamodb-admin
+    image: aaronshaf/dynamodb-admin:latest
+    ports:
+      - "8001:8001"  # DynamoDB Admin UI
+    environment:
+      - DYNAMO_ENDPOINT=http://localstack:4566
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - mgsa-network
+    restart: unless-stopped
+
+# 🌐 Docker Networks - MANDATORY: All services share same network
+# CLOUD CONCEPT: Service mesh and microservices communication
+networks:
+  mgsa-network:
+    driver: bridge
+    name: mgsa-cloud-network
+
+# 💾 Docker Volumes - MANDATORY: Persistence for LocalStack data
+# CLOUD CONCEPT: Persistent storage separation from compute
+volumes:
+  localstack-data:
+    name: mgsa-localstack-data

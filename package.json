@@ -1,0 +1,35 @@
+{
+  "name": "campuscloud",
+  "version": "1.0.0",
+  "description": "CampusCloud - Cloud-based student resource portal with AWS integration",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "test:backend": "cd backend && npm run test:all",
+    "test:frontend": "cd frontend && npm test",
+    "test:all": "npm run test:backend && npm run test:frontend",
+    "validate:aws": "cd backend && npm run validate:aws",
+    "setup:cloud": "cd backend && npm run setup:tables && npm run setup:s3",
+    "docker:up": "cd backend && docker-compose up -d",
+    "docker:down": "cd backend && docker-compose down"
+  },
+  "keywords": [
+    "campuscloud",
+    "student-portal",
+    "cloud-computing",
+    "aws",
+    "react",
+    "nodejs",
+    "education-technology"
+  ],
+  "author": "CampusCloud Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "cloudinary": "^1.41.3",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0"
+  }
+}
