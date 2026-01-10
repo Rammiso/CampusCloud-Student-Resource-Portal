@@ -7,3 +7,5 @@ coverage/
 .DS_Store
 *.log
 .env.example
+CLOUD_API_DOCUMENTATION.md
+CLOUD_COMPUTING_JUSTIFICATION.md
